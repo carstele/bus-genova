@@ -125,8 +125,8 @@ function speakArrivals(data) {
   }
 
   for (const bus of data.arrivals) {
-    const line = bus.line.replace(/^0+/, "") || bus.line;
-
+    const isBarrato = bus.line.endsWith("/");
+    const line = bus.line.replace(/\/$/, "").replace(/^0+/, "") || bus.line;
     speech += `La linea ${line}`;
 
     if (bus.minutes === 0) {
