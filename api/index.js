@@ -128,7 +128,7 @@ function speakArrivals(data) {
     const isBarrato = bus.line.endsWith("/");
     const line = bus.line.replace(/\/$/, "").replace(/^0+/, "") || bus.line;
     speech += `La linea ${line}`;
-
+    if (isBarrato) speech += " barrato";
     if (bus.minutes === 0) {
       speech += " è in arrivo. ";
     } else {
